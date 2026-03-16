@@ -4,6 +4,7 @@ import { VideoService } from './services/video.js';
 import { TranscriptService } from './services/transcript.js';
 import { PlaylistService } from './services/playlist.js';
 import { ChannelService } from './services/channel.js';
+import { CommentService } from './services/comments.js';
 
 const packageVersion = '0.1.12';
 
@@ -26,6 +27,7 @@ export function createYouTubeMcpServer() {
     const transcriptService = new TranscriptService();
     const playlistService = new PlaylistService();
     const channelService = new ChannelService();
+    const commentService = new CommentService();
 
     // Register static resource for Smithery discovery
     server.registerResource(
@@ -56,7 +58,8 @@ export function createYouTubeMcpServer() {
                         "channels_getChannel",
                         "channels_listVideos",
                         "playlists_getPlaylist",
-                        "playlists_getPlaylistItems"
+                        "playlists_getPlaylistItems",
+                        "comments_getVideoComments"
                     ],
                     prompts: [
                         "summarize-video",
@@ -280,6 +283,28 @@ export function createYouTubeMcpServer() {
                     type: 'text',
                     text: JSON.stringify(result, null, 2)
                 }]
+            };
+        }
+    );
+
+    // Register comments tool
+    server.registerTool(
+        'comments_getVideoComments',
+        {
+            title: 'Get Video Comments',
+            description: 'Retrieve top-level comment threads for a YouTube video, with optional ordering and pagination support.',
+            annotations: { readOnlyHint: true, idempotentHint: true },
+            inputSchema: {
+                videoId: z.string().describe('The YouTube video ID'),
+                maxResults: z.number().min(1).max(100).optional().describe('Number of comments to return (1–100, default 20)'),
+                order: z.enum(['relevance', 'time']).optional().describe('Sort order: "relevance" (default) or "time"'),
+                pageToken: z.string().optional().describe('Page token for fetching the next page of results'),
+            },
+        },
+        async ({ videoId, maxResults, order, pageToken }) => {
+            const result = await commentService.getVideoComments({ videoId, maxResults, order, pageToken });
+            return {
+                content: [{ type: 'text', text: JSON.stringify(result, null, 2) }]
             };
         }
     );
