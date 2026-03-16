@@ -6,7 +6,7 @@ import { PlaylistService } from './services/playlist.js';
 import { ChannelService } from './services/channel.js';
 import { CommentService } from './services/comments.js';
 
-const packageVersion = '0.1.12';
+const packageVersion = '0.1.13';
 
 /**
  * Creates and configures a YouTube MCP server with all tools, resources, and prompts registered
