@@ -1,6 +1,6 @@
 # YouTube MCP Server
 
-[![smithery badge](https://smithery.ai/badge/@sfiorini/youtube-mcp)](https://smithery.ai/server/@sfiorini/youtube-mcp)
+[![smithery badge](https://smithery.ai/badge/@aaronlin888/youtube-mcp)](https://smithery.ai/server/@aaronlin888/youtube-mcp)
 
 A Model Context Protocol (MCP) server implementation for YouTube, enabling AI language models to interact with YouTube content through a standardized interface. Optimized for **90% Smithery quality score** with comprehensive resources, prompts, and flexible configuration.
 
@@ -52,7 +52,7 @@ A Model Context Protocol (MCP) server implementation for YouTube, enabling AI la
 1. Install the package:
 
 ```bash
-npm install -g @sfiorini/youtube-mcp
+npm install -g @aaronlin888/youtube-mcp
 ```
 
 1. Add to your Claude Desktop configuration (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS or `%APPDATA%\Claude\claude_desktop_config.json` on Windows):
@@ -79,7 +79,7 @@ Add this to your Claude Desktop configuration:
   "mcpServers": {
     "youtube": {
       "command": "npx",
-      "args": ["-y", "@sfiorini/youtube-mcp"],
+      "args": ["-y", "@aaronlin888/youtube-mcp"],
       "env": {
         "YOUTUBE_API_KEY": "your_youtube_api_key_here"
       }
@@ -90,10 +90,10 @@ Add this to your Claude Desktop configuration:
 
 ### Installing via Smithery
 
-To install YouTube MCP Server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@sfiorini/youtube-mcp):
+To install YouTube MCP Server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@aaronlin888/youtube-mcp):
 
 ```bash
-npx -y @smithery/cli@latest install @sfiorini/youtube-mcp --client claude
+npx -y @smithery/cli@latest install @aaronlin888/youtube-mcp --client claude
 ```
 
 ## Configuration
@@ -129,7 +129,7 @@ Add the following JSON block to your User Settings (JSON) file in VS Code. You c
     "servers": {
       "youtube": {
         "command": "npx",
-        "args": ["-y", "@sfiorini/youtube-mcp"],
+        "args": ["-y", "@aaronlin888/youtube-mcp"],
         "env": {
           "YOUTUBE_API_KEY": "${input:apiKey}"
         }
@@ -154,7 +154,7 @@ Optionally, you can add it to a file called `.vscode/mcp.json` in your workspace
   "servers": {
     "youtube": {
       "command": "npx",
-      "args": ["-y", "@sfiorini/youtube-mcp"],
+      "args": ["-y", "@aaronlin888/youtube-mcp"],
       "env": {
         "YOUTUBE_API_KEY": "${input:apiKey}"
       }
