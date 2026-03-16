@@ -1,5 +1,5 @@
 {
-  "name": "@sfiorini/youtube-mcp",
+  "name": "@aaronlin888/youtube-mcp",
   "version": "0.1.12",
   "description": "YouTube MCP Server Implementation",
   "type": "module",
@@ -55,14 +55,14 @@
     "claude",
     "anthropic"
   ],
-  "author": "Stefano Fiorini",
+  "author": "Aaron Lin",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfiorini/youtube-mcp.git"
+    "url": "git+https://github.com/aaronlin/youtube-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/sfiorini/youtube-mcp/issues"
+    "url": "https://github.com/aaronlin/youtube-mcp/issues"
   },
-  "homepage": "https://github.com/sfiorini/youtube-mcp#readme"
+  "homepage": "https://github.com/aaronlin/youtube-mcp#readme"
 }
