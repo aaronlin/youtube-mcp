@@ -1,6 +1,6 @@
 {
   "name": "@aaronlin888/youtube-mcp",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "YouTube MCP Server Implementation",
   "type": "module",
   "main": "dist/index.js",
